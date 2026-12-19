@@ -1,0 +1,32 @@
+# Build do .NET
+bin/
+obj/
+out/
+TestResults/
+
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Configuração local e segredos (use variáveis de ambiente)
+.env
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Dados gerados em tempo de execução (leads reais não vão para o Git)
+data/leads.json
+data/leads.json.tmp
+*.db
+*.db-shm
+*.db-wal
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini

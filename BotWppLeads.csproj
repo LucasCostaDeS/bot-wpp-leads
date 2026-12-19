@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BotWppLeads</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- EF Core com provider PostgreSQL (Npgsql).
+         Sem connection string configurada, o bot usa o fallback em JSON
+         e este pacote simplesmente não é acionado em tempo de execução. -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- O fluxo fica ao lado do executável também na publicação,
+         para poder ser editado sem recompilar o projeto. -->
+    <None Update="fluxo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
