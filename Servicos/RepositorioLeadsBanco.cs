@@ -65,7 +65,7 @@ public sealed class RepositorioLeadsBanco : IRepositorioLeads
                 return;
 
             lead.Status = status;
-            lead.AtualizadoEm = DateTimeOffset.Now;
+            lead.AtualizadoEm = DateTimeOffset.UtcNow;
             await db.SaveChangesAsync();
         }
         finally

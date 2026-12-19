@@ -74,7 +74,8 @@ public sealed class MotorConversa
     public async Task<IReadOnlyList<MensagemSaida>> ProcessarAsync(string telefone, string texto)
     {
         var numero = SomenteDigitos(telefone);
-        if (numero.Length == 0)
+        // 20 = tamanho da coluna Telefone no PostgreSQL (BotDbContext).
+        if (numero.Length == 0 || numero.Length > 20)
             throw new ArgumentException("Telefone inválido.", nameof(telefone));
 
         var sessao = _sessoes.GetOrAdd(numero, _ => new SessaoConversa());
@@ -176,7 +177,9 @@ public sealed class MotorConversa
             return new[] { MensagemSaida.DeTexto(Preencher(fluxo.MensagemNomeInvalido, fluxo, sessao)) };
 
         // Nome fica só na sessão até haver consentimento para registrar.
-        sessao.Nome = nome;
+        // Corta em 150 = tamanho da coluna Nome no PostgreSQL (BotDbContext),
+        // para um nome gigante não derrubar o registro do lead.
+        sessao.Nome = Cortar(nome, 150);
         return PerguntarConsentimento(sessao, fluxo);
     }
 

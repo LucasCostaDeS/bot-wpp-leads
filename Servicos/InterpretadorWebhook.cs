@@ -19,19 +19,25 @@ public static class InterpretadorWebhook
     {
         var mensagens = new List<MensagemRecebida>();
 
-        if (!raiz.TryGetProperty("entry", out var entradas) ||
+        // TryGetProperty lança exceção se o elemento não for objeto;
+        // por isso conferimos o ValueKind antes de cada acesso.
+        if (raiz.ValueKind != JsonValueKind.Object ||
+            !raiz.TryGetProperty("entry", out var entradas) ||
             entradas.ValueKind != JsonValueKind.Array)
             return mensagens;
 
         foreach (var entrada in entradas.EnumerateArray())
         {
-            if (!entrada.TryGetProperty("changes", out var mudancas) ||
+            if (entrada.ValueKind != JsonValueKind.Object ||
+                !entrada.TryGetProperty("changes", out var mudancas) ||
                 mudancas.ValueKind != JsonValueKind.Array)
                 continue;
 
             foreach (var mudanca in mudancas.EnumerateArray())
             {
-                if (!mudanca.TryGetProperty("value", out var valor) ||
+                if (mudanca.ValueKind != JsonValueKind.Object ||
+                    !mudanca.TryGetProperty("value", out var valor) ||
+                    valor.ValueKind != JsonValueKind.Object ||
                     !valor.TryGetProperty("messages", out var lista) ||
                     lista.ValueKind != JsonValueKind.Array)
                     continue;

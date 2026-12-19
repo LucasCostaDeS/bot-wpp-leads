@@ -24,8 +24,8 @@ public sealed class Lead
     public bool ConsentimentoLgpd { get; set; }
     public DateTimeOffset? ConsentimentoEm { get; set; }
     public string Status { get; set; } = "novo";
-    public DateTimeOffset CriadoEm { get; set; } = DateTimeOffset.Now;
-    public DateTimeOffset AtualizadoEm { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset CriadoEm { get; set; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset AtualizadoEm { get; set; } = DateTimeOffset.UtcNow;
 }
 
 /// <summary>Dados de uma triagem concluída, prontos para persistir.</summary>

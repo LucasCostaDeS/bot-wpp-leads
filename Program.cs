@@ -128,17 +128,26 @@ app.MapPost("/webhook", async (
 
         foreach (var mensagem in mensagens)
         {
-            if (mensagem.Texto is null)
+            // Erro numa mensagem não pode engolir as outras do mesmo
+            // payload: respondemos 200 e a Meta não reenvia o evento.
+            try
             {
-                await whats.EnviarTextoAsync(
-                    mensagem.Telefone,
-                    "Consigo ler só mensagens de texto por aqui. Pode me escrever o que você precisa? 😊");
-                continue;
-            }
+                if (mensagem.Texto is null)
+                {
+                    await whats.EnviarTextoAsync(
+                        mensagem.Telefone,
+                        "Consigo ler só mensagens de texto por aqui. Pode me escrever o que você precisa? 😊");
+                    continue;
+                }
 
-            var respostas = await motor.ProcessarAsync(mensagem.Telefone, mensagem.Texto);
-            foreach (var resposta in respostas)
-                await whats.EnviarAsync(mensagem.Telefone, resposta);
+                var respostas = await motor.ProcessarAsync(mensagem.Telefone, mensagem.Texto);
+                foreach (var resposta in respostas)
+                    await whats.EnviarAsync(mensagem.Telefone, resposta);
+            }
+            catch (Exception ex)
+            {
+                log.LogError(ex, "Erro ao processar mensagem do webhook.");
+            }
         }
     }
     catch (Exception ex)

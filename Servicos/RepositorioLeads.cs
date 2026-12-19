@@ -77,7 +77,7 @@ public sealed class RepositorioLeadsJson : IRepositorioLeads
                 return;
 
             lead.Status = status;
-            lead.AtualizadoEm = DateTimeOffset.Now;
+            lead.AtualizadoEm = DateTimeOffset.UtcNow;
             await GravarAsync(leads);
         }
         finally
@@ -109,9 +109,9 @@ public sealed class RepositorioLeadsJson : IRepositorioLeads
         lead.DescricaoCaso = registro.DescricaoCaso;
         lead.Urgencia = registro.Urgencia;
         lead.ConsentimentoLgpd = registro.ConsentimentoLgpd;
-        lead.ConsentimentoEm = registro.ConsentimentoLgpd ? DateTimeOffset.Now : null;
+        lead.ConsentimentoEm = registro.ConsentimentoLgpd ? DateTimeOffset.UtcNow : null;
         lead.Status = registro.Status;
-        lead.AtualizadoEm = DateTimeOffset.Now;
+        lead.AtualizadoEm = DateTimeOffset.UtcNow;
     }
 
     private async Task<List<Lead>> LerAsync()

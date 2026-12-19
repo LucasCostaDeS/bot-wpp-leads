@@ -70,6 +70,10 @@ public sealed class CarregadorFluxo
 
     private static void Validar(FluxoConversa fluxo)
     {
+        // "opcoes": null no JSON sobrescreve o valor padrão da classe.
+        if (fluxo.Opcoes is null || fluxo.OpcoesUrgencia is null)
+            throw new InvalidOperationException("fluxo.json precisa das listas opcoes e opcoesUrgencia.");
+
         if (fluxo.Opcoes.Count == 0)
             throw new InvalidOperationException("fluxo.json precisa de pelo menos uma opção no menu.");
 
@@ -80,7 +84,7 @@ public sealed class CarregadorFluxo
         var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var opcao in fluxo.Opcoes)
         {
-            if (string.IsNullOrWhiteSpace(opcao.Id) || string.IsNullOrWhiteSpace(opcao.Titulo))
+            if (opcao is null || string.IsNullOrWhiteSpace(opcao.Id) || string.IsNullOrWhiteSpace(opcao.Titulo))
                 throw new InvalidOperationException("Toda opção do fluxo.json precisa de id e titulo.");
 
             if (!ids.Add(opcao.Id))
@@ -96,7 +100,7 @@ public sealed class CarregadorFluxo
         var idsUrgencia = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var urgencia in fluxo.OpcoesUrgencia)
         {
-            if (string.IsNullOrWhiteSpace(urgencia.Id) || string.IsNullOrWhiteSpace(urgencia.Titulo))
+            if (urgencia is null || string.IsNullOrWhiteSpace(urgencia.Id) || string.IsNullOrWhiteSpace(urgencia.Titulo))
                 throw new InvalidOperationException("Toda urgência do fluxo.json precisa de id e titulo.");
 
             if (!idsUrgencia.Add(urgencia.Id))
